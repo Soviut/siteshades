@@ -1,6 +1,6 @@
-# Meltdown Mobile Menu
+# SideShades
 
-A digital menu for bar top tablets.
+Muted hues to reduce eyestrain on secondary monitors
 
 # Installation
 

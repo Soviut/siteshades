@@ -8,15 +8,15 @@ Muted hues to reduce eyestrain on secondary monitors
 - Clone this repository
 - Build the Docker image
 
-    cd siteshades
-    docker-compose build
+      cd siteshades
+      docker-compose build
 
 # Development
 
 - Start Docker Compose
 
-    cd siteshades
-    docker-compose up
+      cd siteshades
+      docker-compose up
 
 - Browse to http://localhost:4000
 

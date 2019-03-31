@@ -1,0 +1,38 @@
+<!doctype html>
+<html class="site">
+  <head>
+    <title>SiteShades</title>
+
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <link rel="icon" type="image/png" href="{{site.baseurl}}/static/images/favicon.png" />
+
+    <link href="{{site.baseurl}}/static/styles/styles.css" rel="stylesheet" type="text/css">
+  </head>
+
+  <body class="site__body">
+    <div class="bug">
+      <h1 class="bug__title">SiteShades</h1>
+
+      <button id="btn--fullscreen" class="btn btn--icon" title="full screen">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M1 1v6h2V3h4V1H1zm2 12H1v6h6v-2H3v-4zm14 4h-4v2h6v-6h-2v4zm0-16h-4v2h4v4h2V1h-2z"/>
+        </svg>
+      </button>
+    </div>
+
+    <script>
+      document.querySelector('#btn--fullscreen').addEventListener('click', (e) => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen()
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen()
+          }
+        }
+      })
+    </script>
+  </body>
+</html>

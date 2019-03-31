@@ -1,0 +1,70 @@
+---
+---
+
+// @import "fonts.scss";
+// @import "colors.scss";
+
+// * {
+//   -webkit-tap-highlight-color: rgba($color1, 0.4);
+// }
+
+body {
+  margin: 0;
+  padding: 0;
+
+  font-family: arial, helvetica, san-serif;
+  font-weight: 300;
+  text-transform: uppercase;
+  background: black;
+  color: white;
+}
+
+.bug {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+
+  opacity: 0.3;
+  transition: opacity 500ms ease-out;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &__title {
+    display: inline-block;
+    margin: 0;
+
+    font-size: 1em;
+  }
+}
+
+.btn {
+  padding: 2px;
+
+  background: transparent;
+  border: solid 1px white;
+  border-radius: 4px;
+  line-height: 0;
+  cursor: pointer;
+
+  transition: background 500ms ease-out;
+
+  &:hover {
+    background: white;
+
+    path {
+      fill: black;
+    }
+  }
+
+  svg {
+    margin: 0;
+  }
+
+  &--icon {
+    path {
+      fill: white;
+    }
+  }
+}

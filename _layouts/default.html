@@ -27,9 +27,11 @@
       document.querySelector('#btn--fullscreen').addEventListener('click', (e) => {
         if (!document.fullscreenElement) {
           document.documentElement.requestFullscreen()
+          gtag('event', 'enter_fullscreen', { event_category: 'fullscreen' })
         } else {
           if (document.exitFullscreen) {
             document.exitFullscreen()
+            gtag('event', 'exit_fullscreen', { event_category: 'fullscreen' })
           }
         }
       })

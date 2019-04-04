@@ -33,17 +33,22 @@
     </div>
 
     <script>
-      document.querySelector('#btn--fullscreen').addEventListener('click', (e) => {
-        if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen()
-          gtag('event', 'enter_fullscreen', { event_category: 'fullscreen' })
-        } else {
-          if (document.exitFullscreen) {
-            document.exitFullscreen()
-            gtag('event', 'exit_fullscreen', { event_category: 'fullscreen' })
+      (() => {
+        function fullscreen(e) {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen()
+            gtag('event', 'enter_fullscreen', { event_category: 'fullscreen' })
+          } else {
+            if (document.exitFullscreen) {
+              document.exitFullscreen()
+              gtag('event', 'exit_fullscreen', { event_category: 'fullscreen' })
+            }
           }
         }
-      })
+
+        document.querySelector('#btn--fullscreen').addEventListener('click', fullscreen)
+        document.addEventListener('dblclick', fullscreen)
+      })()
     </script>
 
     <!-- Global site tag (gtag.js) - Google Analytics -->

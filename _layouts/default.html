@@ -22,6 +22,8 @@
   </head>
 
   <body class="site__body">
+    <div class="shade"></div>
+
     <div class="bug">
       <h1 class="bug__title">SiteShades</h1>
 
@@ -34,7 +36,25 @@
 
     <script>
       (() => {
-        // console.log(new URL(window.location.href))
+        // these map to /<style>/<arg>/[<arg>...]
+        const colorFuncs = {
+          solid(color) {
+            setTimeout(() => {
+              document.querySelector('.shade').style = `background-color: ${color}`
+            }, 1)
+          }
+        }
+
+        const url = new URL(window.location.href)
+        const tokens = url.pathname.split('/').filter(t => t.trim().length > 0)
+
+        // need color function and at least one argument
+        if (tokens.length >= 2) {
+          const [key, ...args] = tokens
+          if (key in colorFuncs) {
+            colorFuncs[key](...args)
+          }
+        }
 
         function fullscreen(e) {
           if (!document.fullscreenElement) {

@@ -19,6 +19,17 @@ body {
   color: white;
 }
 
+.shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background-color: transparent;
+  transition: background-color 2s linear;
+}
+
 .bug {
   position: absolute;
   bottom: 10px;

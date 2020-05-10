@@ -29,8 +29,6 @@ body {
   padding: 0;
 
   font-family: arial, helvetica, san-serif;
-  font-weight: 300;
-  text-transform: uppercase;
   background: black;
   color: white;
   user-select: none;
@@ -60,12 +58,23 @@ body {
   width: 32px;
 
   fill: white;
+  animation:
+    slidein 1s ease-in,
+    positioning 1s steps(1) 1
+  ;
 }
 
 .title {
   margin: 0;
+  margin-left: 1em;
 
   font-size: 1em;
+  text-transform: uppercase;
+  font-weight: bold;
+  opacity: 0;
+
+  animation: fadein 1s linear forwards;
+  animation-delay: 1s;
 }
 
 .actions {
@@ -99,5 +108,39 @@ body {
     path {
       fill: white;
     }
+  }
+}
+
+@keyframes slidein {
+  from {
+    bottom: 50%;
+    left: 50%;
+    transform: translate(-50%, 50%) scale(5);
+  }
+
+  to {
+    bottom: 1em;
+    left: 1em;
+    transform: translate(0%, 0%) scale(1);
+  }
+}
+
+@keyframes positioning {
+  from {
+    position: absolute;
+  }
+
+  to {
+    position: relative;
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }

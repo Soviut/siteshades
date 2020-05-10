@@ -50,6 +50,7 @@ body {
   display: flex;
   align-items: center;
   padding: 1em;
+  margin: 1px; // prevent mouse in bottom corners triggering highlight
 
   @include muted;
 }

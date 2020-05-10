@@ -8,7 +8,23 @@
 //   -webkit-tap-highlight-color: rgba($color1, 0.4);
 // }
 
+@mixin muted {
+  opacity: 0.3;
+  transition: opacity 500ms ease-out;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+html, body {
+  height: 100vh;
+}
+
 body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   margin: 0;
   padding: 0;
 
@@ -17,6 +33,7 @@ body {
   text-transform: uppercase;
   background: black;
   color: white;
+  user-select: none;
 }
 
 .shade {
@@ -30,29 +47,29 @@ body {
   transition: background-color 2s linear;
 }
 
-.bug {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
+.header {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding: 1em;
 
-  opacity: 0.3;
-  transition: opacity 500ms ease-out;
-  user-select: none;
-
-  &:hover {
-    opacity: 1;
-  }
-
-  &__title {
-    display: inline-block;
-    margin: 0;
-
-    font-size: 1em;
-  }
+  @include muted;
 }
 
 .logo {
+  width: 32px;
+
   fill: white;
+}
+
+.title {
+  margin: 0;
+
+  font-size: 1em;
+}
+
+.actions {
+  margin-left: auto;
 }
 
 .btn {

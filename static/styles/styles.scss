@@ -59,8 +59,9 @@ body {
 
   fill: white;
   animation:
-    slidein 1s ease-in,
-    positioning 1s steps(1) 1
+    fadein 1s ease-out 1,
+    slidein 2s ease-in both,
+    positioning 2s steps(1) 1
   ;
 }
 
@@ -73,12 +74,15 @@ body {
   font-weight: bold;
   opacity: 0;
 
-  animation: fadein 1s linear forwards;
-  animation-delay: 1s;
+  animation: fadein 1s linear both;
+  animation-delay: 2s;
 }
 
 .actions {
   margin-left: auto;
+
+  animation: fadein 1s linear both;
+  animation-delay: 2s;
 }
 
 .btn {
@@ -112,13 +116,19 @@ body {
 }
 
 @keyframes slidein {
-  from {
+  0% {
     bottom: 50%;
     left: 50%;
     transform: translate(-50%, 50%) scale(5);
   }
 
-  to {
+  50% {
+    bottom: 50%;
+    left: 50%;
+    transform: translate(-50%, 50%) scale(5);
+  }
+
+  100% {
     bottom: 1em;
     left: 1em;
     transform: translate(0%, 0%) scale(1);
@@ -136,11 +146,11 @@ body {
 }
 
 @keyframes fadein {
-  from {
+  0% {
     opacity: 0;
   }
 
-  to {
+  100% {
     opacity: 1;
   }
 }

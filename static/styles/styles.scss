@@ -116,6 +116,10 @@ body {
   }
 }
 
+.pause-animation {
+  animation-play-state: paused;
+}
+
 @keyframes slidein {
   0% {
     bottom: 50%;
